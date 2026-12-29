@@ -135,3 +135,42 @@ import SwiftData
         #expect(!task.done)
     }
 }
+
+@MainActor struct PresentationTests {
+    @Test func exportPreservesLinkedRecords() throws {
+        let store = try Store(inMemory: true)
+        let journey = store.add(Entry("Journey", "Learn guitar"))
+        let task = store.add(Entry("Task", "Practice"))
+        task.journey = journey.id
+        task.minutes = 30
+        store.start(task)
+        store.finish()
+        let session = try #require(store.summary)
+        store.draft = "First chord"
+        store.markedComplete = true
+        store.record(session)
+        let json = try Archive(records: store.rows).json()
+        let object = try #require(JSONSerialization.jsonObject(with: json) as? [String: Any])
+        #expect(object["version"] as? Int == 1)
+        let records = try #require(object["records"] as? [[String: Any]])
+        #expect(records.count == 4)
+        let exported = try #require(records.first { $0["kind"] as? String == "Task" })
+        #expect(exported["journey"] as? String == journey.id.uuidString)
+        #expect(exported["done"] as? Bool == true)
+        #expect(exported["minutes"] as? Int == 30)
+        #expect(!journey.done)
+    }
+
+    @Test func bundledScenesLoad() throws {
+        #if SWIFT_PACKAGE
+        let bundle = Bundle.module
+        #else
+        let bundle = Bundle.main
+        #endif
+        #expect(bundle.url(forResource: "AppIcon", withExtension: "icns") != nil)
+        for name in ["AlpineCabin", "AlpinePanorama"] {
+            let url = try #require(bundle.url(forResource: name, withExtension: "png"))
+            #expect(FileManager.default.isReadableFile(atPath: url.path))
+        }
+    }
+}

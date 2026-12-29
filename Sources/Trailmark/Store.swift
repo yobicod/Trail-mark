@@ -248,6 +248,53 @@ enum Screen: String, CaseIterable {
         context.delete(item)
         save()
     }
+    var deletionBlocker: String? {
+        if active != nil { return "Finish or discard the current session or break first." }
+        if editing != nil { return "Close the record editor first." }
+        if !error.isEmpty { return "Retry the pending save first." }
+        return nil
+    }
+
+    enum DeletionError: LocalizedError {
+        case unavailable(String)
+        var errorDescription: String? {
+            switch self { case .unavailable(let message): message }
+        }
+    }
+
+    func deleteAllRecords(confirmedIDs: Set<UUID>) throws {
+        if let reason = deletionBlocker { throw DeletionError.unavailable(reason) }
+        guard confirmedIDs == Set(rows.map(\.id)) else {
+            throw DeletionError.unavailable("Records changed. Review the new count and try again.")
+        }
+        // Rollback must only affect this deletion, never unrelated pending edits.
+        if context.hasChanges { try commit(context) }
+        for row in rows { context.delete(row) }
+        do {
+            try commit(context)
+        } catch {
+            context.rollback()
+            throw error
+        }
+        rows.removeAll()
+        summary = nil
+        prompt = nil
+        task = nil
+        priorTask = nil
+        selected = nil
+        reflectionSaved = nil
+        draft = ""
+        nextStep = ""
+        intention = ""
+        priorTitle = ""
+        markedComplete = false
+        adjustment = 0
+        baseline = 0
+        checkpoint = 0
+        recovery = false
+        cancelAlert()
+    }
+
     func duration(_ name:String) -> Int {
         if name == "Flow" { return 0 }
         let value = UserDefaults.standard.integer(forKey:name)
