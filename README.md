@@ -2,7 +2,21 @@
 
 Trailmark is a native, local-first productivity companion for macOS 26 and later. Plan your day, focus on what matters, and look back on your progress. Your records stay on your Mac, and the core features work offline without an account.
 
-![Trailmark alpine panorama](Sources/Trailmark/Artwork/AlpinePanorama.png)
+## Screenshots
+
+**Today** combines your daily plan, habits, and focus timer.
+
+![Today screen with a sample task and focus timer](docs/screenshots/today.jpg)
+
+**Focus** gives you a dedicated space for a session.
+
+![Focus screen with the Pomodoro timer](docs/screenshots/focus.jpg)
+
+**Journal** shows your activity trends and history.
+
+![Journal screen with a sample focus time graph](docs/screenshots/journal.jpg)
+
+The screenshots use sample data.
 
 ## Get started
 
