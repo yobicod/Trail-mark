@@ -1,0 +1,37 @@
+// !$*UTF8*$!
+{
+  archiveVersion = 1; classes = {}; objectVersion = 77;
+  objects = {
+    000000000000000000000001 = {isa = PBXProject; buildConfigurationList = 000000000000000000000004; mainGroup = 000000000000000000000002; productRefGroup = 000000000000000000000003; targets = (00000000000000000000000A,000000000000000000000014,00000000000000000000001E,); developmentRegion = en; knownRegions = (en,Base); preferredProjectObjectVersion = 77; };
+    000000000000000000000002 = {isa = PBXGroup; children = (00000000000000000000000B,000000000000000000000015,00000000000000000000001F,000000000000000000000003,); sourceTree = "<group>"; };
+    000000000000000000000003 = {isa = PBXGroup; children = (00000000000000000000000C,000000000000000000000016,000000000000000000000020,); name = Products; sourceTree = "<group>"; };
+    000000000000000000000004 = {isa = XCConfigurationList; buildConfigurations = (000000000000000000000005,000000000000000000000006,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+    000000000000000000000005 = {isa = XCBuildConfiguration; name = Debug; buildSettings = { MACOSX_DEPLOYMENT_TARGET = 26.0; SDKROOT = macosx; SWIFT_VERSION = 6.0; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; ENABLE_TESTABILITY = YES; }; };
+    000000000000000000000006 = {isa = XCBuildConfiguration; name = Release; buildSettings = { MACOSX_DEPLOYMENT_TARGET = 26.0; SDKROOT = macosx; SWIFT_VERSION = 6.0;  }; };
+    00000000000000000000000B = {isa = PBXFileSystemSynchronizedRootGroup; path = "Sources/Trailmark"; sourceTree = "<group>"; };
+    00000000000000000000000C = {isa = PBXFileReference; explicitFileType = wrapper.application; path = Trailmark.app; sourceTree = BUILT_PRODUCTS_DIR; };
+    000000000000000000000030 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+    00000000000000000000000D = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+    00000000000000000000000E = {isa = XCConfigurationList; buildConfigurations = (00000000000000000000000F,000000000000000000000010,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+    00000000000000000000000F = {isa = XCBuildConfiguration; name = Debug; buildSettings = { GENERATE_INFOPLIST_FILE = YES; PRODUCT_NAME = "$(TARGET_NAME)"; CODE_SIGN_IDENTITY = "-"; PRODUCT_BUNDLE_IDENTIFIER = local.pomo.companion; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; ENABLE_TESTABILITY = YES; }; };
+    000000000000000000000010 = {isa = XCBuildConfiguration; name = Release; buildSettings = { GENERATE_INFOPLIST_FILE = YES; PRODUCT_NAME = "$(TARGET_NAME)"; CODE_SIGN_IDENTITY = "-"; PRODUCT_BUNDLE_IDENTIFIER = local.pomo.companion;  }; };
+    00000000000000000000000A = {isa = PBXNativeTarget; buildConfigurationList = 00000000000000000000000E; buildPhases = (00000000000000000000000D,000000000000000000000030,); buildRules = (); dependencies = (); fileSystemSynchronizedGroups = (00000000000000000000000B,); name = Trailmark; productName = Trailmark; productReference = 00000000000000000000000C; productType = "com.apple.product-type.application"; };
+    000000000000000000000015 = {isa = PBXFileSystemSynchronizedRootGroup; path = "Tests/TrailmarkTests"; sourceTree = "<group>"; };
+    000000000000000000000016 = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = TrailmarkTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+    000000000000000000000017 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+    00000000000000000000001B = {isa = PBXTargetDependency; target = 00000000000000000000000A; };
+    000000000000000000000018 = {isa = XCConfigurationList; buildConfigurations = (000000000000000000000019,00000000000000000000001A,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+    000000000000000000000019 = {isa = XCBuildConfiguration; name = Debug; buildSettings = { GENERATE_INFOPLIST_FILE = YES; PRODUCT_NAME = "$(TARGET_NAME)"; CODE_SIGN_IDENTITY = "-"; PRODUCT_BUNDLE_IDENTIFIER = local.pomo.TrailmarkTests; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Trailmark.app/Contents/MacOS/Trailmark"; BUNDLE_LOADER = "$(TEST_HOST)"; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; ENABLE_TESTABILITY = YES; }; };
+    00000000000000000000001A = {isa = XCBuildConfiguration; name = Release; buildSettings = { GENERATE_INFOPLIST_FILE = YES; PRODUCT_NAME = "$(TARGET_NAME)"; CODE_SIGN_IDENTITY = "-"; PRODUCT_BUNDLE_IDENTIFIER = local.pomo.TrailmarkTests; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Trailmark.app/Contents/MacOS/Trailmark"; BUNDLE_LOADER = "$(TEST_HOST)";  }; };
+    000000000000000000000014 = {isa = PBXNativeTarget; buildConfigurationList = 000000000000000000000018; buildPhases = (000000000000000000000017,); buildRules = (); dependencies = (00000000000000000000001B,); fileSystemSynchronizedGroups = (000000000000000000000015,); name = TrailmarkTests; productName = TrailmarkTests; productReference = 000000000000000000000016; productType = "com.apple.product-type.bundle.unit-test"; };
+    00000000000000000000001F = {isa = PBXFileSystemSynchronizedRootGroup; path = "UITests"; sourceTree = "<group>"; };
+    000000000000000000000020 = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = TrailmarkUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+    000000000000000000000021 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+    000000000000000000000025 = {isa = PBXTargetDependency; target = 00000000000000000000000A; };
+    000000000000000000000022 = {isa = XCConfigurationList; buildConfigurations = (000000000000000000000023,000000000000000000000024,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+    000000000000000000000023 = {isa = XCBuildConfiguration; name = Debug; buildSettings = { GENERATE_INFOPLIST_FILE = YES; PRODUCT_NAME = "$(TARGET_NAME)"; CODE_SIGN_IDENTITY = "-"; PRODUCT_BUNDLE_IDENTIFIER = local.pomo.TrailmarkUITests; TEST_TARGET_NAME = Trailmark; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; ENABLE_TESTABILITY = YES; }; };
+    000000000000000000000024 = {isa = XCBuildConfiguration; name = Release; buildSettings = { GENERATE_INFOPLIST_FILE = YES; PRODUCT_NAME = "$(TARGET_NAME)"; CODE_SIGN_IDENTITY = "-"; PRODUCT_BUNDLE_IDENTIFIER = local.pomo.TrailmarkUITests; TEST_TARGET_NAME = Trailmark;  }; };
+    00000000000000000000001E = {isa = PBXNativeTarget; buildConfigurationList = 000000000000000000000022; buildPhases = (000000000000000000000021,); buildRules = (); dependencies = (000000000000000000000025,); fileSystemSynchronizedGroups = (00000000000000000000001F,); name = TrailmarkUITests; productName = TrailmarkUITests; productReference = 000000000000000000000020; productType = "com.apple.product-type.bundle.ui-testing"; };
+  };
+  rootObject = 000000000000000000000001;
+}
