@@ -54,6 +54,10 @@ zsh build-app.sh
 open Trailmark.app
 ```
 
+To install Trailmark, build it with the command above, then drag `Trailmark.app` from the repository folder into **Applications** in Finder. You can also run it directly from the repository folder.
+
+To uninstall Trailmark, quit it with **Command-Q**, then move `Trailmark.app` from **Applications** to the Trash. If you ran it from the repository folder, move that copy to the Trash instead. Removing the app leaves your local records on your Mac.
+
 ## Test
 
 Run the unit and UI test suite with
@@ -69,6 +73,8 @@ For a quick unit test, run `swift test`. macOS may request local authentication 
 Trailmark stores its data locally with SwiftData at `~/Library/Application Support/Pomo/Pomo.store`. The original path preserves data from existing installations. On first import, the previous JSON file is archived as `Local.json.imported`.
 
 To save a copy of your records, choose **More options → Export data as JSON** in the main window. Trailmark does not currently have an import or restore interface.
+
+To remove your local records and legacy archive when uninstalling, quit Trailmark, open **Finder → Go → Go to Folder**, enter `~/Library/Application Support/Pomo`, and move the `Pomo` folder to the Trash. This permanently deletes the local database and archived JSON files. JSON exports saved elsewhere are separate and must be deleted separately.
 
 To delete an individual record, use its **… → Delete** menu or the trash button in Journal. Linked records remain. To delete all records, finish or discard any active timer, close the editor, and choose **Settings → Local data → Delete all records**. Review the confirmation before deleting. This permanently removes local records, including plans and journal history. Settings, exports, and archived JSON files remain on disk.
 
